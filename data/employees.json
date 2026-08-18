@@ -1,0 +1,65 @@
+[
+  {
+    "id": "emp_001",
+    "name": "Ada Chen",
+    "role": "Senior Backend Engineer",
+    "team": "Payments",
+    "manager": "Marcus Reyes",
+    "start_date": "2022-03-01",
+    "bio": "Ada Chen is a Senior Backend Engineer on the Payments team. She led the migration of the payment-service to the new sharded Postgres cluster and owns the reconciliation pipeline."
+  },
+  {
+    "id": "emp_002",
+    "name": "Marcus Reyes",
+    "role": "Engineering Manager",
+    "team": "Payments",
+    "manager": "Priya Nair",
+    "start_date": "2020-06-15",
+    "bio": "Marcus Reyes manages the Payments team (Ada Chen, Sofia Petrov). He approves production deploys for payment-service and coordinates incident response."
+  },
+  {
+    "id": "emp_003",
+    "name": "Sofia Petrov",
+    "role": "Backend Engineer",
+    "team": "Payments",
+    "manager": "Marcus Reyes",
+    "start_date": "2023-01-10",
+    "bio": "Sofia Petrov is a Backend Engineer on the Payments team, joined in 2023. She has been working on the payment-service retry queue and pairs closely with Ada Chen."
+  },
+  {
+    "id": "emp_004",
+    "name": "Priya Nair",
+    "role": "Director of Engineering",
+    "team": "Platform",
+    "manager": null,
+    "start_date": "2019-02-01",
+    "bio": "Priya Nair is Director of Engineering overseeing Payments, Platform, and Data teams. She sponsors the database scaling initiative."
+  },
+  {
+    "id": "emp_005",
+    "name": "Devon Blake",
+    "role": "Database Reliability Engineer",
+    "team": "Platform",
+    "manager": "Priya Nair",
+    "start_date": "2021-09-20",
+    "bio": "Devon Blake is a Database Reliability Engineer on the Platform team. He is the primary owner of the Postgres scaling project and writes the weekly capacity report."
+  },
+  {
+    "id": "emp_006",
+    "name": "Leila Haddad",
+    "role": "Product Manager",
+    "team": "Payments",
+    "manager": "Priya Nair",
+    "start_date": "2022-11-05",
+    "bio": "Leila Haddad is the Product Manager for Payments. She triages customer-reported payment issues and prioritizes the payment-service roadmap."
+  },
+  {
+    "id": "emp_007",
+    "name": "Tomas Weber",
+    "role": "Customer Support Lead",
+    "team": "Support",
+    "manager": "Leila Haddad",
+    "start_date": "2021-04-12",
+    "bio": "Tomas Weber leads Customer Support. He files GitHub issues on behalf of affected customers and posts incident updates in Slack."
+  }
+]

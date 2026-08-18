@@ -1,0 +1,26 @@
+[
+  {
+    "id": "cust_acme",
+    "name": "Acme Corp",
+    "plan": "Enterprise",
+    "notes": "Acme Corp was affected by the duplicate-charge bug (issue #421) after the 2026-08-10 payment-service deploy. Has an open support ticket with Tomas Weber. Scheduled for proactive refund."
+  },
+  {
+    "id": "cust_globex",
+    "name": "Globex Inc",
+    "plan": "Growth",
+    "notes": "Globex Inc was affected by the duplicate-charge bug (issue #421) after the 2026-08-10 payment-service deploy. Has an open support ticket."
+  },
+  {
+    "id": "cust_initech",
+    "name": "Initech",
+    "plan": "Enterprise",
+    "notes": "Initech was affected by the duplicate-charge bug (issue #421) after the 2026-08-10 payment-service deploy. Has an open support ticket, largest account impacted."
+  },
+  {
+    "id": "cust_umbrella",
+    "name": "Umbrella LLC",
+    "plan": "Starter",
+    "notes": "Umbrella LLC has not reported any issues related to the August 2026 payment-service deploy."
+  }
+]

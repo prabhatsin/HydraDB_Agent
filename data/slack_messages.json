@@ -1,0 +1,30 @@
+[
+  {
+    "id": "slack_thread_01",
+    "channel": "#payments-eng",
+    "date": "2026-08-11",
+    "participants": ["Tomas Weber", "Ada Chen", "Marcus Reyes"],
+    "text": "Slack thread in #payments-eng on 2026-08-11. Tomas Weber: 'Getting reports of duplicate charges from Acme Corp and two other customers since yesterday's deploy, filing issue #421.' Ada Chen: 'Looking now, smells like the retry queue idempotency keys.' Marcus Reyes: 'Ada, prioritize this over everything else today, approve a hotfix deploy the moment you have a fix.'"
+  },
+  {
+    "id": "slack_thread_02",
+    "channel": "#eng-database",
+    "date": "2026-07-02",
+    "participants": ["Devon Blake", "Priya Nair", "Ada Chen"],
+    "text": "Slack thread in #eng-database on 2026-07-02 discussing database scaling. Devon Blake: 'Single Postgres instance is going to fall over before Q4 if we don't shard. Proposing payment-service goes first since it's the highest write volume.' Priya Nair: 'Agreed, greenlighting this as the database-scaling-initiative, Devon you're driving it.' Ada Chen: 'I'll take the payment-service migration piece since I know that codebase best.'"
+  },
+  {
+    "id": "slack_thread_03",
+    "channel": "#eng-database",
+    "date": "2026-08-05",
+    "participants": ["Devon Blake", "Ada Chen"],
+    "text": "Slack thread in #eng-database on 2026-08-05, follow-up on database scaling. Devon Blake: 'Migration looks solid in staging, capacity alerting is next (#405).' Ada Chen: 'Shipped the sharded cluster migration for payment-service on 2026-07-xx, orders-service is next in line for Q4.'"
+  },
+  {
+    "id": "slack_thread_04",
+    "channel": "#customer-escalations",
+    "date": "2026-08-12",
+    "participants": ["Tomas Weber", "Leila Haddad"],
+    "text": "Slack thread in #customer-escalations on 2026-08-12. Tomas Weber: 'Confirmed customers affected by the 2026-08-10 payment-service deploy / duplicate charge bug (issue #421): Acme Corp, Globex Inc, Initech. All three have open support tickets.' Leila Haddad: 'Let's proactively refund and email them once Ada's hotfix ships.'"
+  }
+]

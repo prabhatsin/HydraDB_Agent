@@ -1,0 +1,37 @@
+[
+  {
+    "id": "issue_421",
+    "number": 421,
+    "title": "Duplicate charges after payment-service deploy on 2026-08-10",
+    "author": "Tomas Weber",
+    "assignee": "Ada Chen",
+    "status": "open",
+    "labels": ["bug", "payments", "customer-impact", "P1"],
+    "created_date": "2026-08-11",
+    "body": "Issue #421 was created by Tomas Weber on 2026-08-11 after Support received multiple reports of customers being double-charged. Root cause traced to the retry queue shipped in the 2026-08-10 payment-service deploy: the idempotency key generator (written by Sofia Petrov) doesn't account for retries triggered by network timeouts, so a timed-out-but-actually-successful charge gets retried with a new key. Affected customers so far: Acme Corp, Globex Inc, and Initech. Assigned to Ada Chen for a hotfix."
+  },
+  {
+    "id": "issue_398",
+    "number": 398,
+    "title": "payment-service P99 latency spikes during peak hours",
+    "author": "Devon Blake",
+    "assignee": "Ada Chen",
+    "status": "closed",
+    "labels": ["performance", "payments"],
+    "created_date": "2026-06-30",
+    "body": "Issue #398: Devon Blake flagged that payment-service P99 latency was spiking to 4s+ during peak hours due to single-shard Postgres contention. This issue was the direct trigger for the database-scaling-initiative and Ada Chen's July 2026 sharded migration. Closed after the migration shipped."
+  },
+  {
+    "id": "issue_405",
+    "number": 405,
+    "title": "Add capacity alerting for new Postgres shards",
+    "author": "Devon Blake",
+    "assignee": "Devon Blake",
+    "status": "open",
+    "labels": ["infra", "database-scaling"],
+    "created_date": "2026-07-25",
+    "body": "Issue #405: follow-up from the payment-service shard migration. Devon Blake is adding capacity alerting to the new shards as part of the database-scaling-initiative before orders-service migrates in Q4."
+  }
+]
+
+

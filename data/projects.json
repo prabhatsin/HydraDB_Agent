@@ -1,0 +1,32 @@
+[
+  {
+    "id": "proj_payment_service",
+    "name": "payment-service",
+    "status": "active",
+    "owner": "Marcus Reyes",
+    "contributors": ["Ada Chen", "Sofia Petrov", "Marcus Reyes"],
+    "description": "payment-service is the core microservice that processes customer payments, handles retries, and writes reconciliation records. Owned by the Payments team. Ada Chen led the July 2026 migration to a sharded Postgres cluster; Sofia Petrov built the new retry queue that shipped in the same release. The last production deployment was on 2026-08-10 and introduced a bug in the retry queue's idempotency key generation.",
+    "last_deploy_date": "2026-08-10",
+    "last_updated": "2026-08-14"
+  },
+  {
+    "id": "proj_db_scaling",
+    "name": "database-scaling-initiative",
+    "status": "active",
+    "owner": "Devon Blake",
+    "contributors": ["Devon Blake", "Priya Nair", "Ada Chen"],
+    "description": "Cross-team initiative to shard the primary Postgres cluster and move payment-service and orders-service onto dedicated shards ahead of Q4 traffic growth. Sponsored by Priya Nair, led day-to-day by Devon Blake. Ada Chen's payment-service migration in July 2026 was the pilot for this initiative.",
+    "last_deploy_date": null,
+    "last_updated": "2026-08-12"
+  },
+  {
+    "id": "proj_orders_service",
+    "name": "orders-service",
+    "status": "active",
+    "owner": "Sofia Petrov",
+    "contributors": ["Sofia Petrov"],
+    "description": "orders-service handles order creation and links to payment-service for checkout. Scheduled to move onto the new sharded Postgres cluster in Q4 2026 as part of the database-scaling-initiative.",
+    "last_deploy_date": "2026-07-22",
+    "last_updated": "2026-08-01"
+  }
+]

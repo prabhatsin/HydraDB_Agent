@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HydraDB relationship graph</title>
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+<style>
+  body { font-family: -apple-system, sans-serif; margin: 0; }
+  #header { padding: 14px 20px; background: #1e1e2e; color: #fff; }
+  #header h2 { margin: 0 0 4px; font-size: 16px; }
+  #header p { margin: 0; font-size: 13px; color: #aaa; }
+  #graph { width: 100%; height: 88vh; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<div id="header">
+  <h2>HydraDB relationship graph</h2>
+  <p>Query: "why was issue 421 created" &mdash; 15 relations across 14 entities. Drag nodes, hover an edge for full context.</p>
+</div>
+<div id="graph"></div>
+<script>
+  const nodes = new vis.DataSet([{"id": "github issue #421", "label": "github issue #421", "group": "ERROR_CODE"}, {"id": "tomas weber", "label": "tomas weber", "group": "PERSON"}, {"id": "github issue #398", "label": "github issue #398", "group": "ERROR_CODE"}, {"id": "devon blake", "label": "devon blake", "group": "PERSON"}, {"id": "payment-service", "label": "payment-service", "group": "PRODUCT"}, {"id": "ada chen", "label": "ada chen", "group": "PERSON"}, {"id": "initech", "label": "initech", "group": "ORGANIZATION"}, {"id": "globex inc", "label": "globex inc", "group": "ORGANIZATION"}, {"id": "acme corp", "label": "acme corp", "group": "ORGANIZATION"}, {"id": "payment-service deploy", "label": "payment-service deploy", "group": "EVENT"}, {"id": "github issue #405", "label": "github issue #405", "group": "ERROR_CODE"}, {"id": "payment-service shard migration", "label": "payment-service shard migration", "group": "EVENT"}, {"id": "database-scaling-initiative", "label": "database-scaling-initiative", "group": "PROJECT"}, {"id": "sharded migration", "label": "sharded migration", "group": "PROJECT"}]);
+  const edges = new vis.DataSet([{"from": "github issue #421", "to": "tomas weber", "label": "created by", "title": "GitHub Issue #421, regarding duplicate charges after a payment-service deploy, was created by Tomas Weber on 2026-08-11. (Date/Time: 2026-08-11)"}, {"from": "github issue #398", "to": "devon blake", "label": "authored by", "title": "GitHub Issue #398 was authored by Devon Blake. (Date/Time: Created: 2026-06-30)"}, {"from": "github issue #398", "to": "payment-service", "label": "describes", "title": "GitHub Issue #398 reports that the payment-service experienced P99 latency spikes of 4s+ during peak hours, caused by single-shard Postgres contention. (Date/Time: Created: 2026-06-30)"}, {"from": "github issue #421", "to": "ada chen", "label": "assigned to", "title": "GitHub Issue #421 is assigned to Ada Chen for a hotfix."}, {"from": "github issue #421", "to": "initech", "label": "affected", "title": "Customers affected by the duplicate charges described in GitHub Issue #421 include Acme Corp, Globex Inc, and Initech."}, {"from": "github issue #421", "to": "globex inc", "label": "affected", "title": "Customers affected by the duplicate charges described in GitHub Issue #421 include Acme Corp, Globex Inc, and Initech."}, {"from": "github issue #421", "to": "acme corp", "label": "affected", "title": "Customers affected by the duplicate charges described in GitHub Issue #421 include Acme Corp, Globex Inc, and Initech."}, {"from": "github issue #421", "to": "payment-service deploy", "label": "caused by", "title": "The root cause of GitHub Issue #421 was traced to the retry queue shipped in the 2026-08-10 payment-service deploy, where the idempotency key generator does not account for retries triggered by network timeouts. (Date/Time: 2026-08-10)"}, {"from": "github issue #398", "to": "ada chen", "label": "assigned to", "title": "GitHub Issue #398 was assigned to Ada Chen."}, {"from": "github issue #405", "to": "payment-service shard migration", "label": "follow-up to", "title": "GitHub Issue #405 is a follow-up from the payment-service shard migration."}, {"from": "devon blake", "to": "github issue #405", "label": "assigned to", "title": "Devon Blake is the assignee for GitHub Issue #405 regarding capacity alerting for new Postgres shards."}, {"from": "github issue #398", "to": "database-scaling-initiative", "label": "triggered", "title": "The P99 latency spikes documented in GitHub Issue #398 were the direct trigger for the database-scaling-initiative."}, {"from": "github issue #405", "to": "database-scaling-initiative", "label": "part of", "title": "GitHub Issue #405 is part of the database-scaling-initiative and is a follow-up from the payment-service shard migration."}, {"from": "github issue #405", "to": "devon blake", "label": "authored by", "title": "GitHub Issue #405, which focuses on adding capacity alerting for new Postgres shards, was authored by Devon Blake. (Date/Time: 2026-07-25)"}, {"from": "ada chen", "to": "sharded migration", "label": "performed", "title": "Ada Chen conducted a sharded migration in July 2026 as part of the response to the latency issues in the payment-service. (Date/Time: July 2026)"}]);
+  const container = document.getElementById('graph');
+  const data = { nodes: nodes, edges: edges };
+  const options = {
+    nodes: { shape: 'box', margin: 10, font: { size: 14 } },
+    edges: { arrows: 'to', font: { size: 11, align: 'top' }, smooth: { type: 'dynamic' } },
+    physics: { stabilization: true, barnesHut: { gravitationalConstant: -8000, springLength: 150 } },
+    groups: {
+      PERSON:       { color: { background: '#CECBF6', border: '#534AB7' } },
+      EMPLOYEE:     { color: { background: '#CECBF6', border: '#534AB7' } },
+      ORGANIZATION: { color: { background: '#F4C0D1', border: '#993556' } },
+      EVENT:        { color: { background: '#F5C4B3', border: '#993C1D' } },
+      PROJECT:      { color: { background: '#9FE1CB', border: '#0F6E56' } },
+      PRODUCT:      { color: { background: '#9FE1CB', border: '#0F6E56' } },
+      ERROR_CODE:   { color: { background: '#F0997B', border: '#712B13' } },
+      OTHER:        { color: { background: '#D3D1C7', border: '#5F5E5A' } }
+    }
+  };
+  new vis.Network(container, data, options);
+</script>
+</body>
+</html>
